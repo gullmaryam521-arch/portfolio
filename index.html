@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maryam Gull - UI/UX Designer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #1a1a1a;
+            --accent-color: #ff6b6b;
+            --text-light: #ffffff;
+            --text-gray: #b0b0b0;
+            --border-color: #333;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--accent-color), #ff9f9f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideInLeft 1s ease;
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            animation: slideInLeft 1s ease 0.2s both;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            animation: slideInLeft 1s ease 0.4s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--secondary-bg);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--accent-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 20px auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, var(--accent-color), #ff9f9f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--text-light); /* Icon color */
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .skill-card {
+            background: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.1);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background-color: var(--secondary-bg);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .portfolio-item {
+            background: var(--primary-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-color);
+        }
+
+        /* Placeholder image area (uses background-image) */
+        .portfolio-image {
+            width: 100%;
+            height: 200px;
+            background-color: var(--secondary-bg); /* Fallback */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-color); 
+            overflow: hidden; 
+        }
+        
+        /* Optional: Add a subtle overlay effect to the image area */
+        .portfolio-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Semi-transparent accent color overlay for effect */
+            background-color: rgba(255, 107, 107, 0.1); 
+            z-index: 1;
+        }
+        
+        .portfolio-image i {
+            z-index: 2; /* Keep the icon on top of the overlay */
+            opacity: 0.5; /* Subtle icon when a background image is present */
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: var(--secondary-bg);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 107, 107, 0.1);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 10px;
+            color: var(--text-gray);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 15px;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .submit-button {
+            padding: 15px 30px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--secondary-bg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem; /* Increased size for icons */
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.3rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-image {
+                margin: 0 auto;
+            }
+
+            .skills-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-image {
+                width: 200px;
+                height: 200px;
+                font-size: 3rem;
+            }
+        }
+
+        /* Scroll animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <section class="hero section">
+        <div class="hero-content">
+            <h1>Maryam Gull</h1>
+            <h2>UI/UX Designer & Project Manager</h2>
+            <p>19 years old | 12 years in Arts | Seeking Project Management</p>
+            <a href="#contact" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <section class="about section" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-image animate-on-scroll">
+                <i class="fas fa-user-tie"></i> 
+            </div>
+            <div class="about-text animate-on-scroll">
+                <p>Hello! I'm Maryam Gull, a passionate 19-year-old UI/UX designer with 12 years of experience in arts. Currently working at Devigners, I'm on a journey to become a professional graphic designer while expanding my skills in project management.</p>
+                <p>I believe in creating designs that not only look beautiful but also provide exceptional user experiences. My background in arts gives me a unique perspective on visual design, while my interest in project management helps me deliver projects efficiently.</p>
+                <p>I'm always eager to learn new technologies and take on challenging projects that push my creative boundaries.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills section" id="skills">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card animate-on-scroll">
+                <div class="skill-icon"><i class="fas fa-palette"></i></div>
+                <h3>UI/UX Design</h3>
+                <p>Creating intuitive and beautiful user interfaces with focus on user experience</p>
+            </div>
+            <div class="skill-card animate-on-scroll">
+                <div class="skill-icon"><i class="fas fa-drafting-compass"></i></div>
+                <h3>Figma</h3>
+                <p>Expert in creating prototypes, wireframes, and collaborative designs</p>
+            </div>
+            <div class="skill-card animate-on-scroll">
+                <div class="skill-icon"><i class="fas fa-paint-brush"></i></div>
+                <h3>Adobe Photoshop</h3>
+                <p>Advanced photo editing, digital art, and graphic design capabilities</p>
+            </div>
+            <div class="skill-card animate-on-scroll">
+                <div class="skill-icon"><i class="fas fa-pen-nib"></i></div>
+                <h3>Adobe Illustrator</h3>
+                <p>Vector graphics, logo design, and illustration expertise</p>
+            </div>
+            <div class="skill-card animate-on-scroll">
+                <div class="skill-icon"><i class="fas fa-tasks"></i></div>
+                <h3>Project Management</h3>
+                <p>Learning to manage projects efficiently and deliver on time</p>
+            </div>
+            <div class="skill-card animate-on-scroll">
+                <div class="skill-icon"><i class="fas fa-bullseye"></i></div>
+                <h3>Canva Design</h3>
+                <p>Quick and effective social media designs and marketing materials</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio section" id="portfolio">
+        <h2 class="section-title">My Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item animate-on-scroll">
+                <div class="portfolio-image" style="background-image: url('https://via.placeholder.com/600x400/ff6b6b/1a1a1a?text=Mobile+App+Design+P1');">
+                    <i class="fas fa-mobile-alt"></i> 
+                </div>
+                <div class="portfolio-info">
+                    <h3>Mobile App Design</h3>
+                    <p>Modern and intuitive mobile application interface design</p>
+                </div>
+            </div>
+            <div class="portfolio-item animate-on-scroll">
+                <div class="portfolio-image" style="background-image: url('https://via.placeholder.com/600x400/ff6b6b/1a1a1a?text=Brand+Identity+P2');">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Brand Identity</h3>
+                    <p>Complete brand identity package including logo and guidelines</p>
+                </div>
+            </div>
+            <div class="portfolio-item animate-on-scroll">
+                <div class="portfolio-image" style="background-image: url('https://via.placeholder.com/600x400/ff6b6b/1a1a1a?text=Website+Design+P3');">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Web Design</h3>
+                    <p>Responsive and user-friendly website design projects</p>
+                </div>
+            </div>
+            <div class="portfolio-item animate-on-scroll">
+                <div class="portfolio-image" style="background-image: url('https://via.placeholder.com/600x400/ff6b6b/1a1a1a?text=UI+Components+P4');">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <div class="portfolio-info">
+                    <h3>UI Components</h3>
+                    <p>Reusable UI component library for consistent design</p>
+                </div>
+            </div>
+            <div class="portfolio-item animate-on-scroll">
+                <div class="portfolio-image" style="background-image: url('https://via.placeholder.com/600x400/ff6b6b/1a1a1a?text=Digital+Illustrations+P5');">
+                    <i class="fas fa-fill-drip"></i>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Illustrations</h3>
+                    <p>Custom illustrations and digital artwork creations</p>
+                </div>
+            </div>
+            <div class="portfolio-item animate-on-scroll">
+                <div class="portfolio-image" style="background-image: url('https://via.placeholder.com/600x400/ff6b6b/1a1a1a?text=Dashboard+Design+P6');">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Dashboard Design</h3>
+                    <p>Data visualization and dashboard interface design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact section" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-content">
+            <div class="contact-info animate-on-scroll">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>gullmaryam521@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+92 301 1278636</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Faisalabad, Punjab, Pakistan</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <div>
+                        <h4>LinkedIn</h4>
+                        <p>linkedin.com/in/maryam-gull-690531389</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form animate-on-scroll">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="mailto:gullmaryam521@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/maryam-gull-690531389" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-behance"></i></a> 
+            <a href="tel:+923011278636" class="social-link"><i class="fas fa-phone-alt"></i></a>
+        </div>
+        <p>&copy; 2024 Maryam Gull. All rights reserved. | Designed with ❤️</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Scroll animations (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission alert
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! Maryam will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
